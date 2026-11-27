@@ -1,0 +1,20 @@
+{
+  "name": "TAIF Ai - طيف",
+  "short_name": "TAIF Ai",
+  "description": "مساعد ذكاء اصطناعي شخصي سحابي",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#050608",
+  "theme_color": "#050608",
+  "orientation": "portrait",
+  "dir": "rtl",
+  "lang": "ar",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

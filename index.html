@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="black-deep">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#050608" />
+  <title>TAIF Ai</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+  <link rel="stylesheet" href="./themes.css" />
+  <link rel="stylesheet" href="./main.css" />
+</head>
+<body>
+  <div id="splash-screen">
+    <svg class="spectrum-logo" viewBox="0 0 512 512">
+      <defs>
+        <linearGradient id="sp1" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#60A5FA"/>
+          <stop offset="100%" stop-color="#7C3AED"/>
+        </linearGradient>
+        <linearGradient id="sp2" x1="100%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#A78BFA"/>
+          <stop offset="100%" stop-color="#38BDF8"/>
+        </linearGradient>
+        <linearGradient id="sp3" x1="50%" y1="0%" x2="50%" y2="100%">
+          <stop offset="0%" stop-color="#E2E8F0"/>
+          <stop offset="100%" stop-color="#64748B"/>
+        </linearGradient>
+      </defs>
+      <polygon class="spectrum-facet-1" points="256,88 372,196 292,268 188,184" fill="url(#sp1)"/>
+      <polygon class="spectrum-facet-2" points="164,212 276,292 224,412 128,316" fill="url(#sp2)"/>
+      <polygon class="spectrum-facet-3" points="312,248 404,312 332,424 252,336" fill="url(#sp3)"/>
+    </svg>
+    <div class="brand-title">TAIF Ai <span class="brand-ar">طيف</span></div>
+  </div>
+
+  <div class="app-shell">
+    <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+
+    <aside id="sidebar" class="sidebar">
+      <div class="sidebar-header">
+        <div class="brand-badge">
+          <svg viewBox="0 0 512 512">
+            <polygon points="256,88 372,196 292,268 188,184" fill="#6366F1"/>
+            <polygon points="164,212 276,292 224,412 128,316" fill="#38BDF8" fill-opacity="0.85"/>
+            <polygon points="312,248 404,312 332,424 252,336" fill="#CBD5E1" fill-opacity="0.75"/>
+          </svg>
+          <span>TAIF Ai</span>
+        </div>
+      </div>
+
+      <button id="new-chat-btn" class="new-chat-btn">+ محادثة جديدة</button>
+
+      <div class="sidebar-search">
+        <input id="chat-search" type="search" placeholder="بحث في المحادثات..." />
+      </div>
+
+      <div class="sidebar-tabs">
+        <button class="sidebar-tab active" data-tab="active">المحادثات</button>
+        <button class="sidebar-tab" data-tab="archived">الأرشيف</button>
+      </div>
+
+      <div id="chat-list" class="chat-list"></div>
+
+      <div class="sidebar-footer">
+        <button id="open-memory-btn" class="nav-footer-btn">🧠 ذاكرة طيف</button>
+        <button id="open-persona-btn" class="nav-footer-btn">🎭 الشخصية</button>
+        <button id="open-settings-btn" class="nav-footer-btn">⚙️ الإعدادات</button>
+        <button id="open-account-btn" class="nav-footer-btn">👤 الحساب</button>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <div class="topbar-right">
+          <button id="menu-btn" class="menu-btn" aria-label="القائمة">☰</button>
+          <div class="chat-meta">
+            <div id="chat-title-display" class="chat-title-display" title="اضغط لتعديل الاسم">محادثة جديدة</div>
+            <div class="chat-status-bar">
+              <span id="status-dot" class="status-dot"></span>
+              <span id="connection-status">متصل</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="topbar-left">
+          <button id="model-pill" class="model-pill" title="تغيير الموديل">gemini-2.5-flash</button>
+        </div>
+      </header>
+
+      <div id="messages-container" class="messages-container"></div>
+      <div id="scroll-indicator" class="scroll-indicator">0%</div>
+
+      <div class="composer-wrapper">
+        <div id="reply-preview-bar" class="reply-preview-bar">
+          <span id="reply-preview-text"></span>
+          <button id="cancel-reply-btn" class="icon-btn-xs">✕</button>
+        </div>
+
+        <div class="composer-box">
+          <textarea id="message-input" rows="1" placeholder="اكتب رسالتك لطيف..."></textarea>
+          <button id="send-btn" class="send-btn" aria-label="إرسال">➤</button>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <div id="modal-overlay" class="modal-overlay">
+    <div class="modal-card">
+      <div class="modal-header">
+        <span id="modal-title"></span>
+        <button id="modal-close" class="icon-btn-xs" style="font-size:16px;">✕</button>
+      </div>
+      <div id="modal-body" class="modal-body"></div>
+    </div>
+  </div>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
